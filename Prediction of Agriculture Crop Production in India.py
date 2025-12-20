@@ -6,9 +6,6 @@ from sklearn.tree import DecisionTreeClassifier
 def main():
     print("Crop Prediction System Started\n")
 
-    # =========================
-    # Load dataset
-    # =========================
     try:
         data = pd.read_csv("datafile.csv")
     except FileNotFoundError:
@@ -21,21 +18,17 @@ def main():
     print(data.columns)
     print()
 
-    # =========================
-    # Target and features
-    # =========================
     target_col = "Crop"
     feature_cols = data.columns[1:]
 
-    # Convert features to numeric
     data[feature_cols] = data[feature_cols].apply(
         pd.to_numeric, errors="coerce"
     )
 
-    # Drop missing values
+    
     data = data.dropna()
 
-    # Encode target labels
+   
     le = LabelEncoder()
     data[target_col] = le.fit_transform(data[target_col])
 
@@ -67,9 +60,6 @@ def main():
 
     print("\nCrop Prediction System Finished")
 
-
-# =========================
-# PYCHARM ENTRY POINT
-# =========================
 if __name__ == "__main__":
     main()
+
